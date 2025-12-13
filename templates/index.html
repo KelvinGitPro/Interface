@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Art Decoder</title>
+  <link rel="stylesheet" href="/static/style.css" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+</head>
+<body>
+  <main class="container">
+    <header>
+      <h1>🎨 Art Decoder</h1>
+      <p class="lead">Enter encoded text and click <strong>Generate</strong> — or choose <em>Encode</em> to compress ASCII art.</p>
+    </header>
+
+    <section class="formbox">
+      <form action="/decoder" method="post" class="theform">
+        <label for="text">Encoded text or ASCII art</label>
+        <textarea id="text" name="text" rows="6" placeholder="ABC[10 D]EFG"></textarea>
+
+        <div class="radios">
+          <label><input type="radio" name="mode" value="decode" checked /> Decode</label>
+          <label><input type="radio" name="mode" value="encode" /> Encode</label>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Generate</button>
+        </div>
+      </form>
+    </section>
+
+    <section class="outputbox">
+      <h2>Latest result</h2>
+
+      <div class="status">
+        <strong>HTTP Status:</strong>
+        <span class="code">{{.LastStatus}}</span>
+        <strong>Mode:</strong>
+        <span>{{.LastMode}}</span>
+      </div>
+
+      <pre class="result">{{.LastResult}}</pre>
+    </section>
+
+    <footer>
+      <small>Server powered by Go — server-side encoding/decoding (no client-side shortcuts)</small>
+    </footer>
+  </main>
+</body>
+</html>
